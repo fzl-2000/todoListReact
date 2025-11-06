@@ -54,7 +54,20 @@ if(e.key==="Enter"){
 
 }
 }
-
+//status handler
+function statusHandler(todoId) {
+ let updatedTodo= todoes.map((task)=>{
+    if(task.id===todoId){
+      task.status=!task.status
+      return task
+    }
+    return task
+      }
+    )
+    setTodoes(updatedTodo)
+  
+  
+}
   return (
     <div className='flex  flex-col gap-3 items-center justify-center border-double
  w-lg bg-amber-500 p-2.5'>
@@ -65,7 +78,7 @@ if(e.key==="Enter"){
             <ButtonAdd onClick={AddTaskHandler}/>
         </div>
         <div className='w-full'>
-        <TodoList todoes={todoes}/>
+        <TodoList todoes={todoes} statusHandler={statusHandler}/>
        </div>
     </div>
   )
