@@ -3,37 +3,66 @@ import Input from './Input'
 import ButtonAdd from './ButtonAdd'
 import TodoItem from './TodoItem'
 import TodoList from './TodoList'
+import { v4 as uuidv4 } from 'uuid';
+
 
 function Todo() {
+  //states
   let [todoes,setTodoes]=useState([
   {
+    id:uuidv4()
+    ,
     name:"Eating brakfast"
     ,
     status:false
   }
   ,
   {
+    id:uuidv4()
+    ,
     name:"Going to gym"
     ,
     status:true
   }
-
   ,
   {
+    id:uuidv4()
+    ,
     name:"Whatch film"
     ,
     status:false
   }
 
 ])
+let [value,setValue]=useState("")
+
+
+//add task handler
+function AddTaskHandler(e) {
+  if(value===""){
+    return;
+  }
+ else{
+     let newTodo={id:uuidv4(),name:value,status:false}
+    setTodoes([...todoes,newTodo])
+    setValue("")
+ }
+}
+let keydownHandler=(e)=>{
+if(e.key==="Enter"){
+  AddTaskHandler(e)
+
+}
+}
+
   return (
     <div className='flex  flex-col gap-3 items-center justify-center border-double
  w-lg bg-amber-500 p-2.5'>
         <h1>Todo List</h1>
         <span className='text-gray-500'>you can add ,edit , delete your tasks</span>
-        <div className="w-full flex gap-2">
-            <Input/>
-            <ButtonAdd/>
+        <div className="w-full flex gap-2" >
+            <Input onKeyDown={keydownHandler} value={value} onChange={(e)=>setValue(e.target.value)}/>
+            <ButtonAdd onClick={AddTaskHandler}/>
         </div>
         <div className='w-full'>
         <TodoList todoes={todoes}/>

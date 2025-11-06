@@ -5,7 +5,6 @@ import App from './App.jsx'
 import Input from './components/Input.jsx'
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
+
     <App />
-  </StrictMode>
 )
