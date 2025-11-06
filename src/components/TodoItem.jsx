@@ -1,5 +1,7 @@
 import React from 'react'
-function TodoItem({task,statusHandler}) {
+import EditTodo from './EditTodo'
+import DeletTodo from './DeletTodo'
+function TodoItem({task,statusHandler,removeTodo}) {
   return (
     <li className='relative w-full bg-amber-950 flex items-center justify-between px-2 py-6 borrder-b'>
         <div>
@@ -9,8 +11,8 @@ function TodoItem({task,statusHandler}) {
             </p>
         </div>
             <div className='absolute right-0 flex items-center space-x-1'>
-                edit
-                delete
+                <EditTodo/>
+                <DeletTodo removeTodo={removeTodo} task={task}/>
             </div>
     </li>
   )

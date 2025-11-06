@@ -1,12 +1,21 @@
 import React from 'react'
 import TodoItem from './TodoItem'
 
-function TodoList({todoes,statusHandler}) {
-  return (
-    <ul className='w-full'>
-    {
-        todoes.map((task,index)=><TodoItem task={task} key={index} statusHandler={statusHandler}/>)
-    }
+function TodoList({todoes,statusHandler,removeTodo}) {
+return (
+    <ul className="w-full">
+      {todoes && todoes.length > 0 ? (
+        todoes.map((task, index) => (
+          <TodoItem
+            task={task}
+            key={index}
+            statusHandler={statusHandler}
+            removeTodo={removeTodo}
+          />
+        ))
+      ) : (
+        <h1 className="text-center text-black-300 mt-2">There is no task</h1>
+      )}
     </ul>
   )
 }
