@@ -17,7 +17,7 @@ function TodoItem({ task, statusHandler, removeTodo ,changeHandler }) {
     }
   }
   return (
-    <li className="relative w-full bg-amber-950 flex items-center justify-between px-2 py-6 borrder-b">
+    <li className="relative w-full bg-gray-200 flex items-center justify-between px-2 py-6 borrder-b my-1.5">
       {editMode ? (
         <Input value={newValue} onChange={(e)=>{setNewValue(e.target.value)}} onKeyDown={(e)=>{closeInput(e)}}/>
       ) : (

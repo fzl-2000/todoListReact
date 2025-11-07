@@ -3,7 +3,7 @@ import TodoItem from './TodoItem'
 
 function TodoList({todoes,statusHandler,removeTodo,changeHandler}) {
 return (
-    <ul className="w-full">
+    <ul className="w-full gap-2">
       {todoes && todoes.length > 0 ? (
         todoes.map((task, index) => (
           <TodoItem

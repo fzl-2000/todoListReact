@@ -88,7 +88,8 @@ function changeHandler(todoId,newName) {
 }
   return (
     <div className='flex  flex-col gap-3 items-center justify-center border-double
- w-lg bg-amber-500 p-2.5'>
+ w-lg p-2.5 shadow-lg
+'>
         <h1>Todo List</h1>
         <span className='text-gray-500'>you can add ,edit , delete your tasks</span>
         <div className="w-full flex gap-2" >
