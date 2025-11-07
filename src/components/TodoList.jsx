@@ -1,7 +1,7 @@
 import React from 'react'
 import TodoItem from './TodoItem'
 
-function TodoList({todoes,statusHandler,removeTodo}) {
+function TodoList({todoes,statusHandler,removeTodo,changeHandler}) {
 return (
     <ul className="w-full">
       {todoes && todoes.length > 0 ? (
@@ -11,6 +11,7 @@ return (
             key={index}
             statusHandler={statusHandler}
             removeTodo={removeTodo}
+            changeHandler={changeHandler}
           />
         ))
       ) : (

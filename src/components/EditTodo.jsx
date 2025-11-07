@@ -1,8 +1,8 @@
 import React from 'react'
 
-function EditTodo() {
+function EditTodo({setEditMode}) {
   return (
-  <svg
+  <svg onClick={()=>{setEditMode(true)}}
   xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 24 24"
   className="w-6 h-6 text-gray-500 hover:text-blue-500 transition"

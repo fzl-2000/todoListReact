@@ -75,6 +75,17 @@ function removeTodo(todoId) {
   })
   setTodoes(updatedTodoes2)
 }
+function changeHandler(todoId,newName) {
+ let updatedTodo3= todoes.map((item)=>{
+    if(item.id===todoId){
+      item.name=newName
+      return item
+    }
+    return item
+  })
+  setTodoes(updatedTodo3)
+  
+}
   return (
     <div className='flex  flex-col gap-3 items-center justify-center border-double
  w-lg bg-amber-500 p-2.5'>
@@ -85,7 +96,7 @@ function removeTodo(todoId) {
             <ButtonAdd onClick={AddTaskHandler}/>
         </div>
         <div className='w-full'>
-        <TodoList todoes={todoes} statusHandler={statusHandler} removeTodo={removeTodo}/>
+        <TodoList todoes={todoes} changeHandler={changeHandler} statusHandler={statusHandler} removeTodo={removeTodo}/>
        </div>
     </div>
   )
